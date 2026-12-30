@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zikisa Kwinana | Data Engineer – Pipelines, Warehousing & Analytics</title>
+<meta name="description" content="Data engineer building reliable SQL Server and Python pipelines, dimensional models and BI layers for financial services, insurance and telecom data.">
+<meta property="og:title" content="Zikisa Kwinana | Data Engineer">
+<meta property="og:description" content="Reliable pipelines, clean models and trusted dashboards for financial, insurance and customer data.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Zikisa Kwinana","jobTitle":"Data Engineer","email":"mailto:zikisakwinana@gmail.com","sameAs":["https://linkedin.com/in/zikisakwinana","https://github.com/Zikisa"]}
+</script>
+<style>
+:root{
+  --paper:#f4f6f7; --surface:#ffffff; --ink:#13202b; --muted:#4b5b68;
+  --line:#d5dde2; --teal:#0b6e6e; --teal-soft:#dff0ee; --amber:#a8520a;
+  --code-bg:#13202b; --code-ink:#e6edf1;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#10181f; --surface:#17222b; --ink:#e8eef2; --muted:#9fb0bc;
+    --line:#2b3a46; --teal:#4cc2bd; --teal-soft:#16363a; --amber:#f0a45d;
+    --code-bg:#0a1015; --code-ink:#e6edf1;
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:2000}
+.skip:focus{left:8px}
+
+/* nav */
+header{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--teal)}
+
+/* hero */
+.hero{padding:88px 0 64px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.12;letter-spacing:-.02em;max-width:18ch;font-weight:700}
+.hero p.lead{margin-top:22px;max-width:60ch;font-size:19px;color:var(--muted)}
+.btns{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--teal)}
+.btn-primary{background:var(--teal);color:var(--paper)}
+.btn-secondary{color:var(--teal)}
+.btn:hover{background:var(--amber);border-color:var(--amber);color:#fff}
+
+/* pipeline diagram: the one memorable element */
+.pipe{margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);background:var(--surface);border-radius:10px;overflow:hidden}
+.stage{padding:18px 16px;border-right:1px solid var(--line);position:relative}
+.stage:last-child{border-right:0}
+.stage h3{font-size:15px;margin-bottom:4px}
+.stage p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.stage code{display:block;margin-top:8px;font:500 12px 'IBM Plex Mono',monospace;color:var(--teal)}
+.stage:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:2}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;letter-spacing:-.01em;margin-bottom:12px}
+.sub{color:var(--muted);max-width:62ch;margin-bottom:36px}
+
+/* approach */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.principles h3{font-size:17px;margin-bottom:6px}
+.principles p{color:var(--muted);font-size:15.5px}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.stack div{padding:20px 24px;border-bottom:1px solid var(--line)}
+.stack div:nth-child(odd){border-right:1px solid var(--line)}
+.stack div:nth-last-child(-n+2){border-bottom:0}
+.stack h3{font-size:15px;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:500 13px 'IBM Plex Mono',monospace;background:var(--teal-soft);color:var(--teal);padding:3px 10px;border-radius:4px}
+.tags span.learning{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.note{margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* projects */
+.case{display:grid;grid-template-columns:5fr 7fr;gap:36px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
+.case:first-of-type{padding-top:0}
+.case:last-of-type{border-bottom:0}
+.case img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.case h3{font-size:22px;margin-bottom:8px}
+.case dl{display:grid;grid-template-columns:90px 1fr;gap:6px 16px;margin:14px 0 18px;font-size:15.5px}
+.case dt{font-weight:600;color:var(--amber)}
+.case dd{color:var(--muted)}
+
+/* code */
+pre{background:var(--code-bg);color:var(--code-ink);padding:22px 24px;border-radius:10px;overflow-x:auto;font:400 13.5px/1.7 'IBM Plex Mono',monospace}
+pre .k{color:#7fd6d0}pre .c{color:#7f93a1}
+
+/* contact */
+.contact{text-align:left}
+.socials{display:flex;gap:14px;margin-top:24px}
+.socials a{width:48px;height:48px;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:flex;justify-content:center;align-items:center;color:var(--ink);font-size:20px;text-decoration:none}
+.socials a:hover{border-color:var(--teal);color:var(--teal)}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+@media(max-width:860px){
+  .pipe{grid-template-columns:1fr}
+  .stage{border-right:0;border-bottom:1px solid var(--line)}
+  .stage:last-child{border-bottom:0}
+  .stage::after{display:none}
+  .principles,.case,.stack{grid-template-columns:1fr}
+  .stack div:nth-child(odd){border-right:0}
+  .stack div:nth-last-child(2){border-bottom:1px solid var(--line)}
+  nav ul{gap:16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Zikisa Kwinana, home">ZK.</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="home" style="border-top:0">
+  <div class="wrap">
+    <h1>Building reliable software and data solutions with Python.</h1>
+
+    <p class="lead">
+      I’m Zikisa Kwinana, a technology professional with 5+ years
+      of IT operations experience, focused on Python backend development
+      and data engineering. I build REST APIs, database-driven
+      applications and ETL pipelines using Python, FastAPI, PostgreSQL,
+      SQL and cloud data platforms.
+    </p>
+
+    <div class="btns">
+      <a href="#projects" class="btn btn-primary">Explore my projects</a>
+
+      <a href="Zikisa_Kwinana_CV.pdf" download class="btn btn-secondary">
+        <i class="fas fa-download" aria-hidden="true"></i>
+        Download CV
+      </a>
+    </div>
+
+    <ol class="pipe" aria-label="My development and data engineering workflow"
+        style="list-style:none">
+
+      <li class="stage">
+        <h3>Develop</h3>
+        <p>Build backend applications, business logic and REST APIs.</p>
+        <code>Python · FastAPI</code>
+      </li>
+
+      <li class="stage">
+        <h3>Store</h3>
+        <p>Design relational databases and manage application data.</p>
+        <code>PostgreSQL · SQL</code>
+      </li>
+
+      <li class="stage">
+        <h3>Integrate</h3>
+        <p>Connect applications, APIs and external data sources.</p>
+        <code>REST APIs · ETL</code>
+      </li>
+
+      <li class="stage">
+        <h3>Transform</h3>
+        <p>Clean, validate and prepare data for reliable analysis.</p>
+        <code>Python · Polars</code>
+      </li>
+
+      <li class="stage">
+        <h3>Deliver</h3>
+        <p>Provide tested applications, analytics and reporting solutions.</p>
+        <code>BigQuery · Power BI</code>
+      </li>
+
+    </ol>
+  </div>
+</section>
+```
+
+  <section id="approach">
+  <div class="wrap">
+    <h2>About me</h2>
+    <p class="sub">
+      I’m Zikisa Kwinana, a technology professional with over five years
+      of IT operations experience and a growing focus on software
+      development and data engineering.
+    </p>
+
+    <div class="principles">
+      <div>
+        <h3>My background</h3>
+        <p>
+          My experience in IT operations has given me practical exposure
+          to production environments, infrastructure monitoring,
+          incident management, troubleshooting and technical support.
+        </p>
+      </div>
+
+      <div>
+        <h3>What I build</h3>
+        <p>
+          I build Python applications, REST APIs, database-driven systems
+          and data pipelines using FastAPI, PostgreSQL, SQL and modern
+          data engineering tools.
+        </p>
+      </div>
+
+      <div>
+        <h3>My direction</h3>
+        <p>
+          I’m focused on developing reliable backend applications and
+          data platforms that solve practical business problems.
+          I value clean code, automated testing, documentation and
+          continuous improvement.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section id="stack">
+    <div class="wrap">
+      <h2>Technical stack</h2>
+      <p class="sub">The tools I use in production work, grouped by what they do in the pipeline.</p>
+      <div class="stack">
+        <div><h3>Databases and SQL</h3><div class="tags"><span>MS SQL Server</span><span>T-SQL</span><span>Stored procedures</span><span>Indexing</span><span>Query tuning</span></div></div>
+        <div><h3>Programming</h3><div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>SQL scripting</span></div></div>
+        <div><h3>Data modelling</h3><div class="tags"><span>Star schema</span><span>Fact and dimension tables</span><span>Staging layers</span><span>Data cleaning</span></div></div>
+        <div><h3>Serving and BI</h3><div class="tags"><span>Power BI</span><span>Tableau</span><span>Excel</span><span>DAX</span></div></div>
+      </div>
+      <!-- TODO: move anything you are learning (Airflow, dbt, Azure Data Factory, Git CI) into the list below only when true. Delete the paragraph if none apply. -->
+      <p class="note">Currently deepening: <span class="tags" style="display:inline-flex;vertical-align:middle"><span class="learning">Airflow</span><span class="learning">dbt</span><span class="learning">Cloud warehouses</span></span></p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">Each case study covers the problem, the data flow behind it and what it changed.</p>
+
+      <article class="case">
+  <div>
+    <h3>StockFlow – Inventory Management System</h3>
+    <dl>
+      <dt>Problem</dt>
+      <dd>
+        Businesses need a reliable way to manage products, orders and
+        inventory while maintaining accurate stock records.
+      </dd>
+
+      <dt>Solution</dt>
+      <dd>
+        Developed a REST API using Python, FastAPI, PostgreSQL and
+        SQLAlchemy, with product and order management, stock validation
+        and database transaction handling.
+      </dd>
+
+      <dt>Testing</dt>
+      <dd>
+        Implemented automated tests with pytest, achieving 60 passing
+        tests, and added GitHub Actions continuous integration.
+      </dd>
+    </dl>
+    <a href="https://github.com/Zikisa/python-inventory-management-system"
+       class="btn btn-primary" target="_blank" rel="noopener">
+      View on GitHub
+    </a>
+  </div>
+</article>
+
+      <article class="case">
+  <div>
+    <h3>DataJobs Hub – Job Aggregation Platform</h3>
+    <dl>
+      <dt>Problem</dt>
+      <dd>
+        Finding relevant South African data analytics and data
+        engineering opportunities across different sources can be
+        time-consuming.
+      </dd>
+
+      <dt>Solution</dt>
+      <dd>
+        Built a full-stack application using FastAPI, PostgreSQL,
+        SQLAlchemy, React and Vite. Implemented job ingestion,
+        normalisation, duplicate handling, search and pagination.
+      </dd>
+
+      <dt>Features</dt>
+      <dd>
+        REST API endpoints, PostgreSQL persistence, Docker-based
+        development environment and automated security scanning.
+      </dd>
+    </dl>
+    <a href="https://github.com/Zikisa/datajobs-hub"
+       class="btn btn-primary" target="_blank" rel="noopener">
+      View on GitHub
+    </a>
+  </div>
+</article>
+
+      <article class="case">
+  <div>
+    <h3>South African Weather Analytics ETL Pipeline</h3>
+    <dl>
+      <dt>Problem</dt>
+      <dd>
+        Weather data from multiple South African cities needs to be
+        collected, transformed and prepared for analysis.
+      </dd>
+
+      <dt>Pipeline</dt>
+      <dd>
+        Built a Python ETL pipeline using Open-Meteo data, Polars,
+        PyArrow and Google BigQuery for Cape Town, Johannesburg
+        and Durban.
+      </dd>
+
+      <dt>Result</dt>
+      <dd>
+        Loaded 21 daily records into BigQuery, with 14 columns and
+        10 out of 10 validation checks passing. Created a Power BI
+        analytics report.
+      </dd>
+    </dl>
+    <a href="https://github.com/Zikisa/open-data-etl-pipeline"
+       class="btn btn-primary" target="_blank" rel="noopener">
+      View on GitHub
+    </a>
+  </div>
+</article>
+    </div>
+  </section>
+
+<section id="code">
+  <div class="wrap">
+    <h2>How I build reliable applications</h2>
+
+    <p class="sub">
+      I focus on clean backend architecture, database reliability,
+      data validation and automated testing to build applications
+      that are maintainable and dependable.
+    </p>
+
+    <pre><code><span class="c"># Example: StockFlow inventory validation</span>
+
+<span class="k">from</span> decimal <span class="k">import</span> Decimal
+
+<span class="k">def</span> validate_stock(quantity: int, reorder_level: int = 20):
+    <span class="k">if</span> quantity &lt; 0:
+        <span class="k">raise</span> ValueError("Stock quantity cannot be negative")
+
+    <span class="k">if</span> quantity == 0:
+        <span class="k">return</span> "OUT OF STOCK"
+
+    <span class="k">if</span> quantity &lt;= reorder_level:
+        <span class="k">return</span> "LOW STOCK"
+
+    <span class="k">return</span> "IN STOCK"
+
+
+<span class="c"># Example usage</span>
+status = validate_stock(15)
+<span class="k">print</span>(status)  <span class="c"># LOW STOCK</span></code></pre>
+
+    <div class="principles" style="margin-top:28px">
+      <div>
+        <h3>Clean backend architecture</h3>
+        <p>
+          Build REST APIs with Python and FastAPI, separating
+          application logic, database operations and validation.
+        </p>
+      </div>
+
+      <div>
+        <h3>Database reliability</h3>
+        <p>
+          Use PostgreSQL, SQLAlchemy and database transactions
+          to maintain consistent application data.
+        </p>
+      </div>
+
+      <div>
+        <h3>Automated testing</h3>
+        <p>
+          Use pytest and GitHub Actions to test functionality
+          and maintain application quality.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something meaningful</h2>
+
+    <p class="sub">
+      I'm open to opportunities in Python development, backend
+      engineering, software development and data engineering.
+      If you're looking for someone with practical IT operations
+      experience and hands-on project experience building
+      applications, APIs and data pipelines, I'd be happy to connect.
+    </p>
+
+    <a class="btn btn-primary"
+       href="mailto:zikisakwinana@gmail.com">
+      <i class="fas fa-envelope" aria-hidden="true"></i>
+      Get in touch
+    </a>
+
+    <div class="socials">
+      <a href="https://linkedin.com/in/zikisakwinana"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="LinkedIn">
+        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+      </a>
+
+      <a href="https://github.com/Zikisa"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="GitHub">
+        <i class="fab fa-github" aria-hidden="true"></i>
+      </a>
+
+      <a href="mailto:zikisakwinana@gmail.com"
+         aria-label="Email">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Zikisa Kwinana. All rights reserved.</div>
+</footer>
+</body>
+</html>
